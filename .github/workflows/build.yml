@@ -32,7 +32,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/setup@v5.5.5
         with:
           save-cache: true
 
@@ -62,7 +62,7 @@ jobs:
       coverage: ${{ matrix.os == 'ubuntu-latest' && matrix.node-version == 24 }}
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 10 # required for coverage
@@ -70,7 +70,7 @@ jobs:
           filter: blob:none # we don't need all blobs
 
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/setup@v5.5.5
         with:
           checkout: false
           node-version: ${{ matrix.node-version }}
@@ -90,14 +90,14 @@ jobs:
 
       - name: Upload coverage
         if: env.coverage == 'true' && github.event_name != 'merge_group' && !cancelled()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: coverage
           path: coverage
 
       - name: Codecov test results
         if: github.event_name != 'merge_group' && !cancelled()
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           use_oidc: true
           report_type: test_results
@@ -105,7 +105,7 @@ jobs:
 
       - name: Codecov coverage result
         if: env.coverage == 'true' && github.event_name != 'merge_group'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           use_oidc: true
           flags: node${{ matrix.node-version }}-${{ runner.os }}
@@ -124,7 +124,7 @@ jobs:
 
     steps:
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/setup@v5.5.5
 
       - name: Lint
         run: |
@@ -133,7 +133,7 @@ jobs:
           pnpm oxfmt
 
       - name: Install the workflow linters
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@v5.5.0
         with:
           install_args: jactionlint shellcheck zizmor
 
@@ -164,7 +164,7 @@ jobs:
 
     steps:
       # full checkout for semantic-release, which pushes with its own token
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -172,7 +172,7 @@ jobs:
           filter: blob:none # we don't need all blobs
 
       - name: ⚙️ Setup
-        uses: containerbase/internal-tools/setup@026c0971e80cd1541063b6d33433f63f24b706eb # v5.5.5
+        uses: containerbase/internal-tools/setup@v5.5.5
         with:
           checkout: false
 
