@@ -1,4 +1,4 @@
-export type { Pep440Constraint, Pep440Version } from './lib/shared.js';
+export type { Pep440Constraint, Pep440ParsedVersion, Pep440Version } from './lib/shared.js';
 export { clean, explain, valid, parse } from './lib/version.js';
 
 export {
