@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
         - 'codecov/codecov-action@v7.1.1'
-        - 'containerbase/internal-tools@v5.6.11'
+        - 'containerbase/internal-tools@v5.6.12'
         - 'jdx/mise-action@v5.6.2'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
@@ -47,9 +47,9 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'containerbase/internal-tools@v5.6.11':
-        ref: 'v5.6.11'
-        commit: 'sha1-a17a345c60e81f9e2f322ef99ddf51e1eb9eebf9'
+    'containerbase/internal-tools@v5.6.12':
+        ref: 'v5.6.12'
+        commit: 'sha1-99b513cf9667435ff6c56d105bc5f699c8ca3f83'
         owner_id: 81097139
         repo_id: 248739227
         uses:
