@@ -136,6 +136,14 @@ describe('clean(version)', () => {
     // Local version case insensitivity
     ['1.0+AbC', '1.0+abc'],
 
+    // Local version segments are joined with dots
+    ['1.0+ubuntu-1', '1.0+ubuntu.1'],
+    ['1.0+ubuntu_1', '1.0+ubuntu.1'],
+    ['1.0+abc-05', '1.0+abc.5'],
+    ['1.0+AbC.DeF', '1.0+abc.def'],
+    ['2.9.1+rocm6.4', '2.9.1+rocm6.4'],
+    ['0.4.9+cuda12.cudnn88', '0.4.9+cuda12.cudnn88'],
+
     // Integer Normalization
     ['1.01', '1.1'],
     ['1.0a05', '1.0a5'],
@@ -155,6 +163,12 @@ describe('clean(version)', () => {
     const [version, normalized] = tuple;
     it(`normalizes ${JSON.stringify(version)} to ${JSON.stringify(normalized)}`, () => {
       expect(clean(version)).toEqual(normalized);
+    });
+  });
+
+  VERSIONS.forEach((version) => {
+    it('returns a valid version for ' + JSON.stringify(version), () => {
+      expect(valid(clean(version))).not.toBeNull();
     });
   });
 });
