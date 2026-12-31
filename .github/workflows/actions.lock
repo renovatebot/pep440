@@ -8,7 +8,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'codecov/codecov-action@v7.2.0'
         - 'containerbase/internal-tools@v5.6.18'
-        - 'jdx/mise-action@v5.8.0'
+        - 'jdx/mise-action@v5.9.0'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
@@ -57,9 +57,9 @@ dependencies:
             - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
             - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
             - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
-    'jdx/mise-action@v5.8.0':
-        ref: 'v5.8.0'
-        commit: 'sha1-52c224d3fd1306f28093070a2459b5ad26d3fcf7'
+    'jdx/mise-action@v5.9.0':
+        ref: 'v5.9.0'
+        commit: 'sha1-186c1e6956aee58542de6e7351b962c1cfdb5f59'
         owner_id: 216188
         repo_id: 738284564
     'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115':
