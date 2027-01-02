@@ -298,6 +298,13 @@ describe('satisfies(version, specifier)', () => {
       ['2.0rc2', '>2.0rc1'],
       ['1.0.post2', '>1.0.post1'],
       ['1!1.0', '>1.0'],
+      ['2.0.post1', '>2.0rc1'],
+      ['2.0+local.version', '>2.0rc1'],
+      ['2.0.post1', '>2.0.dev1'],
+      ['2.0.post1', '>2.0.dev0'],
+      ['2.0a1.post1', '>2.0a1.dev0'],
+      ['2.0.post1.dev1', '>2.0.post1.dev0'],
+      ['2.0.post2+local.version', '>2.0.post1'],
 
       // Test the less than operation
       ['1', '<2'],
@@ -306,6 +313,9 @@ describe('satisfies(version, specifier)', () => {
       ['2.0', '<2.0.post1'],
       ['2.0b1', '<2.0rc1'],
       ['2.0.dev1', '<2.0rc1'],
+      ['2.0rc1', '<2.0.post1'],
+      ['2.0.dev1', '<2.0.post1'],
+      ['2.0.post0.dev1', '<2.0.post1'],
       ['1.0', '<1!1.0'],
 
       // Test the compatibility operation
@@ -403,11 +413,11 @@ describe('satisfies(version, specifier)', () => {
       ['2.0.post1', '>2'],
       ['2.0.post1.dev1', '>2'],
       ['2.0+local.version', '>2'],
-      ['2.0.post1', '>2.0rc1'],
-      ['2.0+local.version', '>2.0rc1'],
+      ['2.0rc1.post1', '>2.0rc1'],
+      ['2.0rc1.post1+local.version', '>2.0rc1'],
+      ['2.0.post1.dev1', '<2.0.post1'],
 
       // Test the less than operation
-      ['2.0rc1', '<2.0.post1'],
       ['2.0.dev1', '<2'],
       ['2.0a1', '<2'],
       ['2.0a1.post1', '<2'],
